@@ -9,7 +9,7 @@ from homepedia.settings import get_settings
 
 st.set_page_config(page_title="HOMEPEDIA", page_icon="🏠", layout="wide")
 st.title("HOMEPEDIA")
-st.caption("French housing market — DataOps · Big Data · Geospatial · AI")
+st.caption("French housing market data platform")
 
 st.subheader("Platform status")
 settings = get_settings()

@@ -1,6 +1,6 @@
 # HOMEPEDIA
 
-DataOps + Big Data + Geospatial + AI platform for exploring and analysing the French housing market.
+Data platform for exploring and analysing the French housing market from public datasets.
 
 ## 1. Project overview
 
@@ -28,11 +28,10 @@ External sources → ingestion connectors → data lake (RAW / BRONZE / SILVER /
 | `processing/spark/jobs/` | Spark entry points (silver, gold, smoke) |
 | `analytics/` | deterministic analytical functions by domain |
 | `database/` | SQL migrations, Mongo init |
-| `ml/` | NLP, models, evaluation |
 | `apps/streamlit/` | application |
 | `infrastructure/docker/` | the single application image |
 | `data/{raw,bronze,silver,gold}` | local data lake (git-ignored) |
-| `tests/`, `docs/`, `notebooks/` | tests, documentation, exploration |
+| `tests/`, `docs/` | tests, documentation |
 
 Every Python service (Spark master, Spark worker, Jupyter, Streamlit, CLI) runs the same image
 (`infrastructure/docker/app.Dockerfile`: Python 3.11 + JRE + PySpark 3.5.5) so driver and executors never drift.
@@ -94,10 +93,10 @@ the compose network. `homepedia.spark.session.build_session()` is the single Spa
 from settings, `local[*]` in tests). SILVER and GOLD are PySpark DataFrame / Spark SQL jobs reading and writing
 partitioned Parquet; DVF aggregation runs commune → department → region.
 
-## 7. NLP / AI methodology
+## 7. NLP methodology (planned)
 
-Text → language detection → cleaning → sentence segmentation → sentiment → topics → entities → aggregation by
-territory (`ml/nlp/`). Outputs are stored in MongoDB and aggregated into `territory_text_insights`.
+Not implemented yet. The textual source is ingested; the planned pipeline is language detection → cleaning →
+sentence segmentation → sentiment → topics → entities → aggregation by territory, stored in MongoDB.
 
 ## 8. Analytical methodology
 
@@ -105,9 +104,9 @@ Deterministic functions in `analytics/` (price evolution, population growth, hou
 climate exposure, transport accessibility) computed from GOLD tables; the application never computes metrics
 itself. Pipeline: raw data → metric → indicator → visualisation.
 
-## 9. Visualisation methodology
+## 9. Visualisation methodology (planned)
 
-Streamlit with global filters shared by maps, tables and charts. Map representations follow the analytical
+Today the Streamlit application is a status page (`apps/streamlit/Home.py`). Planned: Streamlit with global filters shared by maps, tables and charts. Map representations follow the analytical
 question (choropleth for rates, bubbles for counts, heatmaps for density).
 
 ## 10. Installation

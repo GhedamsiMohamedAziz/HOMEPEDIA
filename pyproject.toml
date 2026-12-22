@@ -1,7 +1,7 @@
 [project]
 name = "homepedia"
 version = "0.1.0"
-description = "DataOps + Big Data + Geospatial + AI platform for the French housing market"
+description = "Data platform for the French housing market"
 requires-python = ">=3.11,<3.12"
 dependencies = [
     "pydantic>=2.7",
